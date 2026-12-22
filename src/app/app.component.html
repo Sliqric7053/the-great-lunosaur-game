@@ -1,4 +1,14 @@
-<img id="ball-img" src="../assets/images/luno-logo.png">
-<img id="bitcoin-brick" src="../assets/images/currencies-notes.jpg">
-
-<canvas #gameScreen id="gameScreen" width="800" height="600"></canvas>
+<main>
+  <h1>The Great Lunosaur</h1>
+  <p id="controls">Clear the banknote board in three lives. Move with the arrow keys, mouse or touch. Space starts; Escape pauses.</p>
+  <img #ballImage id="ball-img" src="assets/images/luno-logo.png" alt="" hidden>
+  <img #brickImage id="bitcoin-brick" src="assets/images/currencies-notes.jpg" alt="" hidden>
+  <canvas #gameScreen id="gameScreen" width="800" height="600" aria-describedby="controls"
+    (pointerdown)="onPointer($event)" (pointermove)="onPointer($event)">
+    This game requires a browser with Canvas support.
+  </canvas>
+  <div class="controls">
+    <button type="button" (click)="game.start()">Start / resume / replay</button>
+    <button type="button" (click)="game.pause()">Pause / resume</button>
+  </div>
+</main>

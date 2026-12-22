@@ -1,10 +1,4 @@
-#gameScreen {
-    border: 1px solid black;
-    width: 800px;
-    height: 600px;
-  }
-  
-  img {
-    display: none;
-  }
-  
+main { max-width: 800px; margin: 0 auto; padding: 1rem; font-family: sans-serif; }
+#gameScreen { display: block; width: 100%; height: auto; touch-action: none; }
+.controls { margin-top: .75rem; }
+button { min-height: 44px; margin: 0 .4rem .4rem 0; padding: .3rem .6rem; }

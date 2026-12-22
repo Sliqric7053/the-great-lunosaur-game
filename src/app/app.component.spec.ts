@@ -1,27 +1,23 @@
-import { TestBed, async } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { GameService } from './game.service';
+
 describe('AppComponent', () => {
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        AppComponent
-      ],
-    }).compileComponents();
-  }));
-  it('should create the app', async(() => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ declarations: [AppComponent], providers: [GameService] });
+  });
+
+  it('uses the game to move, start and pause from the keyboard', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.debugElement.componentInstance;
-    expect(app).toBeTruthy();
-  }));
-  it(`should have as title 'app'`, async(() => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.debugElement.componentInstance;
-    expect(app.title).toEqual('app');
-  }));
-  it('should render title in a h1 tag', async(() => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.debugElement.nativeElement;
-    expect(compiled.querySelector('h1').textContent).toContain('Welcome to app!');
-  }));
+    const app = fixture.componentInstance;
+    app.onKeydown(new KeyboardEvent('keydown', { key: ' ' }));
+    expect(app.game.state).toBe('playing');
+    app.onKeydown(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+    expect(app.game.left).toBe(true);
+    app.onKeyup(new KeyboardEvent('keyup', { key: 'ArrowLeft' }));
+    expect(app.game.left).toBe(false);
+    app.onBlur();
+    expect(app.game.state).toBe('paused');
+    fixture.destroy();
+  });
 });
